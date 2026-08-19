@@ -1,0 +1,558 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0d12;
+    --bg-soft:#10171d;
+    --panel:#121b22;
+    --panel-strong:#171f2a;
+    --panel-alt:#0d141a;
+    --line:rgba(255,255,255,0.08);
+    --line-strong:rgba(255,255,255,0.14);
+    --text:#edf4ff;
+    --muted:#9aaab8;
+    --muted-strong:#c7d3df;
+    --brand:#b91c1c;
+    --brand-soft:#d13535;
+    --teal:#1fb8a8;
+    --teal-soft:#4ce7d0;
+    --cyan:#3ba4d8;
+    --green:#3ccb8f;
+    --coral:#e56b7d;
+    --amber:#f8fafc;
+    --display:'Space Grotesk',sans-serif;
+    --body:'Inter',sans-serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--body);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  .nav{position:sticky;top:0;z-index:50;padding:20px 0;background:var(--brand);backdrop-filter:blur(12px);border-bottom:1px solid rgba(110,0,0,0.75);color:#fff;}
+  .nav a{color:inherit;}
+  .nav-inner{max-width:1180px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-0.03em;color:#fff;}
+  .brand-lockup{display:inline-flex;align-items:center;gap:10px;}
+  .brand-lockup img{width:140px;height:auto;object-fit:contain;border-radius:8px;display:block;filter:brightness(0) invert(1);}
+  .nav-links{display:flex;align-items:center;gap:32px;font-size:14.5px;color:rgba(255,255,255,0.85);}
+  .nav-links a{transition:opacity .15s ease;}
+  .nav-links a:hover{opacity:1;color:#fff;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:10px;font-size:14.5px;font-weight:600;cursor:pointer;border:none;transition:transform .15s ease, filter .15s ease, border-color .15s ease;}
+  .btn:hover{filter:brightness(1.02);}
+  .btn:active{transform:translateY(1px);}
+  .btn-amber{background:var(--amber);color:#0d1a1a;}
+  .btn-outline{background:transparent;border:1px solid var(--line-strong);color:var(--text);}
+  .btn-outline:hover{border-color:rgba(255,255,255,0.36);}
+  .hero{padding:88px 0 52px;text-align:center;}
+  .hero h1{font-family:var(--display);font-size:clamp(44px,5vw,64px);line-height:1.02;letter-spacing:-0.045em;margin-bottom:18px;color:#fff;}
+  .hero p{font-size:18px;color:var(--muted);max-width:560px;margin:0 auto 30px;line-height:1.7;}
+
+  .toggle-bar{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 42px;font-size:14.5px;color:var(--muted);}
+  .toggle-switch{width:52px;height:28px;background:rgba(255,255,255,0.1);border:1px solid var(--line-strong);border-radius:100px;position:relative;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.03);}
+  .toggle-switch::after{content:'';position:absolute;width:20px;height:20px;background:#fff;border-radius:50%;top:3px;right:4px;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.25);}
+  .toggle-bar strong{color:var(--text);font-weight:600;}
+  .save-badge{display:inline-block;background:rgba(60,203,143,0.18);color:var(--green);border:1px solid rgba(60,203,143,0.3);padding:4px 8px;border-radius:999px;font-size:12px;font-family:var(--mono);margin-left:6px;}
+
+  .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:64px;}
+  .plan{background:linear-gradient(180deg, rgba(17,27,35,0.98), rgba(14,20,25,0.92));border:1px solid var(--line);border-radius:18px;padding:30px 26px 24px;position:relative;display:flex;flex-direction:column;min-height:100%;box-shadow:0 18px 40px -26px rgba(0,0,0,0.75);}
+  .plan.featured{border-color:rgba(31,184,168,0.8);box-shadow:0 22px 52px -26px rgba(31,184,168,0.45);background:linear-gradient(180deg, rgba(18,25,30,0.98), rgba(12,19,22,0.96));}
+  .badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--amber);color:#0b1116;font-size:11px;font-weight:700;padding:5px 12px;border-radius:999px;font-family:var(--mono);letter-spacing:0.08em;text-transform:uppercase;}
+  .plan-type{font-family:var(--mono);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);}
+  .plan.price-card-featured .plan-type{color:var(--teal-soft);}
+  .plan-price{font-family:var(--display);font-size:44px;letter-spacing:-0.04em;color:var(--text);margin:16px 0 8px;line-height:1;}
+  .plan-price span{font-family:var(--body);font-size:16px;color:var(--muted);font-weight:500;}
+  .plan-sub{font-size:13.5px;color:var(--muted);margin-bottom:18px;line-height:1.5;}
+  .plan-features{list-style:none;margin:0 0 24px;display:flex;flex-direction:column;gap:12px;flex:1;}
+  .plan-features li{display:flex;align-items:flex-start;gap:10px;color:var(--muted-strong);font-size:14px;line-height:1.5;}
+  .plan-features li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;}
+  .plan .btn{width:100%;}
+
+  .compare-table{width:100%;border-collapse:collapse;margin:32px 0 48px;text-align:left;font-size:14px;background:rgba(17,24,30,0.9);border:1px solid var(--line);border-radius:18px;overflow:hidden;}
+  .compare-table th,.compare-table td{padding:14px 18px;border-bottom:1px solid var(--line);}
+  .compare-table th{font-family:var(--mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);background:rgba(255,255,255,0.02);}
+  .compare-table td{color:var(--muted-strong);}
+  .compare-table tr:last-child td{border-bottom:none;}
+  .compare-table .feature-name{color:var(--text);font-weight:600;}
+  .check{color:var(--green);font-size:16px;font-weight:700;}
+  .dash{color:var(--muted);}
+
+  .roi-box{background:linear-gradient(180deg, rgba(17,27,35,0.98), rgba(12,18,22,0.96));border:1px solid var(--line);border-radius:18px;padding:36px 28px 26px;margin:40px 0 64px;text-align:center;}
+  .roi-box h2{font-family:var(--display);font-size:30px;letter-spacing:-0.03em;color:#fff;margin-bottom:10px;}
+  .roi-box p{color:var(--muted);font-size:15px;line-height:1.7;max-width:680px;margin:0 auto;}
+  .roi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px;}
+  .roi-stat{background:rgba(255,255,255,0.02);border:1px solid var(--line);border-radius:12px;padding:22px 18px;}
+  .roi-num{font-family:var(--display);font-size:38px;font-weight:700;letter-spacing:-0.03em;line-height:1;}
+  .roi-stat div:last-child{margin-top:10px;color:var(--muted);font-size:13px;line-height:1.5;}
+
+  h2{font-family:var(--display);font-size:clamp(30px,3vw,38px);font-weight:600;letter-spacing:-0.03em;color:#fff;line-height:1.2;margin-bottom:16px;text-align:center;}
+
+  .faq{margin:52px 0 48px;}
+  .faq-item{background:rgba(17,24,30,0.86);border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden;}
+  .faq-item + .faq-item{margin-top:12px;}
+  .faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;font-size:15px;font-weight:600;color:var(--text);}
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary::after{content:'+';font-family:var(--display);font-size:24px;color:var(--teal-soft);transition:transform .2s ease;}
+  .faq-item[open] summary::after{transform:rotate(45deg);}
+  .faq-item p{padding:0 22px 22px;color:var(--muted);font-size:14px;line-height:1.7;}
+
+  .addons-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:36px 0 56px;}
+  .addon-card{background:rgba(17,24,30,0.86);border:1px solid var(--line);border-radius:14px;padding:24px 22px;}
+  .addon-card h4{font-family:var(--display);font-size:20px;letter-spacing:-0.02em;color:#fff;margin-bottom:8px;}
+  .addon-card .price{font-family:var(--mono);font-size:13px;color:var(--teal-soft);margin-bottom:10px;}
+  .addon-card p{font-size:13.5px;color:var(--muted);line-height:1.6;}
+
+  .startup-box,.guarantee,.enterprise-cta,.final-cta{background:linear-gradient(135deg, rgba(185,28,28,0.14), rgba(31,184,168,0.08));border:1px solid var(--line);border-radius:18px;padding:36px 28px;margin:40px 0 48px;text-align:center;}
+  .startup-box h3,.guarantee h3,.enterprise-cta h2{font-family:var(--display);font-size:28px;letter-spacing:-0.03em;color:#fff;margin-bottom:12px;}
+  .startup-box p,.guarantee p,.enterprise-cta p{max-width:640px;color:var(--muted);margin:0 auto 20px;line-height:1.7;font-size:15px;}
+
+  .testi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:28px 0 48px;}
+  .testi-card{background:rgba(17,24,30,0.86);border:1px solid var(--line);border-radius:14px;padding:24px 22px;}
+  .testi-card p{font-size:14px;color:var(--muted-strong);line-height:1.7;margin-bottom:16px;}
+  .testi-card strong{display:block;font-size:13px;color:#fff;}
+  .testi-card span{display:block;font-size:12px;color:var(--muted);margin-top:4px;}
+
+  .compare-logos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:24px 0 56px;}
+  .compare-logos div{background:rgba(17,24,30,0.86);border:1px solid var(--line);border-radius:10px;padding:18px 12px;text-align:center;color:var(--muted);font-family:var(--mono);font-size:12.5px;}
+
+  .final-cta{padding:48px 24px 40px;}
+  .final-cta h2{font-size:clamp(32px,4vw,42px);margin-bottom:12px;}
+  .final-cta p{max-width:560px;color:var(--muted);margin:0 auto 28px;}
+  .final-cta .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+  footer{margin-top:80px;padding:36px 0 20px;background:linear-gradient(180deg, rgba(185,28,28,0.98), rgba(146,17,17,0.98));border-top:1px solid rgba(155,35,35,0.9);}
+  .footer-inner{max-width:1180px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:32px;}
+  .footer-brand p{color:rgba(255,255,255,0.74);font-size:14px;line-height:1.7;max-width:280px;margin:16px 0 22px;}
+  .footer-title{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.75);margin-bottom:18px;}
+  .footer-list{display:flex;flex-direction:column;gap:10px;color:rgba(255,255,255,0.86);font-size:14px;}
+  .footer-list a{opacity:0.9;}
+  .footer-list a:hover{opacity:1;}
+  .newsletter{margin-top:18px;max-width:280px;}
+  .newsletter label{display:block;font-size:12px;color:rgba(255,255,255,0.9);margin-bottom:10px;letter-spacing:0.04em;}
+  .newsletter-row{display:flex;gap:8px;}
+  .newsletter input{flex:1;padding:10px 12px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.04);border-radius:8px;color:#fff;font-size:13px;outline:none;}
+  .newsletter button{padding:10px 12px;border:none;border-radius:8px;background:var(--amber);color:#0d1a1a;font-weight:700;cursor:pointer;}
+
+  @media (max-width: 980px){
+    .plans,.addons-grid,.testi-grid,.roi-grid,.compare-logos,.footer-inner{grid-template-columns:1fr 1fr;}
+    .nav-links{display:none;}
+    .footer-inner{grid-template-columns:1fr 1fr 1fr;}
+  }
+
+  @media (max-width: 640px){
+    .wrap,.nav-inner,.footer-inner{padding-left:20px;padding-right:20px;}
+    .plans,.addons-grid,.testi-grid,.roi-grid,.compare-logos,.footer-inner{grid-template-columns:1fr;}
+    .toggle-bar{gap:10px;flex-wrap:wrap;}
+    .plan,.roi-box,.addon-card,.testi-card{padding-left:18px;padding-right:18px;}
+    .compare-table{display:block;overflow-x:auto;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="logo">
+      <a href="index.html" class="brand-lockup"><img src="stackly_.webp" alt="Brand logo" /></a>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="workflow.html">Workflow</a>
+      <a href="pricing.html" style="color:#2B1C17;font-weight:600;">Pricing</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <a href="index.html" class="btn btn-amber">Log in</a>
+  </div>
+</nav>
+
+<div class="wrap hero">
+  <h1>Simple, Transparent Pricing</h1>
+  <p>Start free, grow with your team — no hidden fees, no seat traps, no surprise invoices.</p>
+
+  <div class="toggle-bar">
+    <span style="color:var(--slate-soft);">Monthly Billing</span>
+    <div class="toggle-switch"></div>
+    <span style="color:#2B1C17;font-weight:600;">Annual Billing <span style="color:var(--green);background:rgba(47,122,86,.14);padding:2px 8px;border-radius:100px;font-size:12px;margin-left:4px;">Save 20%</span></span>
+  </div>
+
+  <div class="plans">
+    <!-- Starter -->
+    <div class="plan">
+      <p style="font-family:var(--mono);font-size:12px;color:var(--slate-soft);letter-spacing:.08em;">STARTER</p>
+      <div class="plan-price">$0 <span>/ month</span></div>
+      <p style="font-size:13.5px;color:var(--slate-soft);margin-bottom:8px;">Up to 3 active projects · 5 members</p>
+      <ul class="plan-features">
+        <li>Kanban flight board (unlimited tasks)</li>
+        <li>GitHub & Slack integration</li>
+        <li>1 shared stakeholder link</li>
+        <li>Basic telemetry dashboard</li>
+        <li>7-day audit log history</li>
+        <li>Community forum support</li>
+      </ul>
+      <a href="contact.html" class="btn btn-outline" style="width:100%;justify-content:center;">Get Started Free</a>
+    </div>
+
+    <!-- Team Pro -->
+    <div class="plan featured">
+      <div class="badge">MOST POPULAR</div>
+      <p style="font-family:var(--mono);font-size:12px;color:var(--amber);letter-spacing:.08em;">TEAM PRO</p>
+      <div class="plan-price">$14 <span>/ seat / month</span></div>
+      <p style="font-size:13.5px;color:var(--slate-soft);margin-bottom:8px;">Unlimited projects · Unlimited members</p>
+      <ul class="plan-features">
+        <li>Everything in Starter</li>
+        <li>Unlimited stakeholder read-only links</li>
+        <li>Self-healing dependency timelines</li>
+        <li>GitHub, Figma, Jira & Trello sync</li>
+        <li>Advanced analytics & burn-down charts</li>
+        <li>SAML SSO & SCIM provisioning</li>
+        <li>90-day full audit log history</li>
+        <li>Priority email support (&lt; 2h SLA)</li>
+      </ul>
+      <a href="contact.html" class="btn btn-amber" style="width:100%;justify-content:center;">Start 14-Day Trial</a>
+    </div>
+
+    <!-- Enterprise -->
+    <div class="plan">
+      <p style="font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.08em;">ENTERPRISE</p>
+      <div class="plan-price" style="font-size:32px;padding-top:8px;">Custom</div>
+      <p style="font-size:13.5px;color:var(--slate-soft);margin-bottom:8px;">100+ seats · Dedicated infrastructure</p>
+      <ul class="plan-features">
+        <li>Everything in Team Pro</li>
+        <li>Dedicated Slack channel with eng leads</li>
+        <li>Custom migration & onboarding scripts</li>
+        <li>SOC2 Type II + HIPAA compliance pack</li>
+        <li>Vendor Security Assessment (VSA)</li>
+        <li>Custom data retention policies</li>
+        <li>Unlimited audit log history</li>
+        <li>24/7 SRE on-call support (&lt; 15m SLA)</li>
+      </ul>
+      <a href="contact.html" class="btn btn-outline" style="width:100%;justify-content:center;">Contact Sales</a>
+    </div>
+  </div>
+
+  <!-- Feature Comparison -->
+  <h2 style="font-family:var(--display);font-size:32px;margin-bottom:20px;text-align:center;">Full Feature Comparison</h2>
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th style="width:44%;">Feature</th>
+        <th>Starter</th>
+        <th>Team Pro</th>
+        <th>Enterprise</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Active Projects</td><td>3</td><td>Unlimited</td><td>Unlimited</td></tr>
+      <tr><td>Team Members</td><td>5</td><td>Unlimited</td><td>Unlimited</td></tr>
+      <tr><td>Kanban Flight Board</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+      <tr><td>GitHub / GitLab Integration</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+      <tr><td>Figma & Sketch Sync</td><td><span class="dash">—</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+      <tr><td>Jira & Trello Migration</td><td><span class="dash">—</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+      <tr><td>Self-Healing Dependencies</td><td><span class="dash">—</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+      <tr><td>Stakeholder Read-Only Links</td><td>1 link</td><td>Unlimited</td><td>Unlimited + custom domain</td></tr>
+      <tr><td>SAML SSO & SCIM</td><td><span class="dash">—</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+      <tr><td>SOC2 / HIPAA Compliance</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="check">✓</span></td></tr>
+      <tr><td>Audit Log History</td><td>7 days</td><td>90 days</td><td>Unlimited</td></tr>
+      <tr><td>Support SLA</td><td>Community</td><td>&lt; 2 hours</td><td>&lt; 15 minutes</td></tr>
+      <tr><td>Custom Onboarding</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="check">✓</span></td></tr>
+      <tr><td>Dedicated Infrastructure</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="check">✓</span></td></tr>
+    </tbody>
+  </table>
+
+  <!-- ROI Calculator -->
+  <div class="roi-box">
+    <h2 style="font-family:var(--display);font-size:28px;color:#fff;margin-bottom:8px;text-align:center;">ROI Estimate for a 10-Person Engineering Team</h2>
+    <p style="color:var(--slate-soft);font-size:14.5px;">Based on industry averages: 4.5 hours saved per engineer per week, avg. eng salary $140K/yr.</p>
+    <div class="roi-grid">
+      <div class="roi-stat"><div class="roi-num">45 hrs</div><div style="font-size:13px;color:var(--slate-soft);margin-top:4px;">Saved weekly per 10 engineers</div></div>
+      <div class="roi-stat"><div class="roi-num" style="color:var(--cyan);">$126K</div><div style="font-size:13px;color:var(--slate-soft);margin-top:4px;">Annual value recaptured</div></div>
+      <div class="roi-stat"><div class="roi-num" style="color:var(--green);">75× ROI</div><div style="font-size:13px;color:var(--slate-soft);margin-top:4px;">Return vs. Team Pro subscription cost</div></div>
+    </div>
+  </div>
+
+  <!-- Infrastructure Add-ons -->
+  <h2 style="font-family:var(--display);font-size:32px;margin-top:60px;margin-bottom:20px;text-align:center;">Infrastructure Add-ons</h2>
+  <div class="addons-grid">
+    <div class="addon-card">
+      <h4 style="color:#2B1C17;font-size:17px;margin-bottom:6px;">⚡ Webhook Relay</h4>
+      <p style="color:var(--amber);font-family:var(--mono);font-size:13px;margin-bottom:8px;">+$49 / month</p>
+      <p style="font-size:13px;color:var(--slate-soft);line-height:1.5;">High-throughput webhook fan-out for GitHub, Figma, and CI/CD pipelines with delivery retries and event logs.</p>
+    </div>
+    <div class="addon-card">
+      <h4 style="color:#2B1C17;font-size:17px;margin-bottom:6px;">🗄 Extended Data Retention</h4>
+      <p style="color:var(--cyan);font-family:var(--mono);font-size:13px;margin-bottom:8px;">+$29 / month</p>
+      <p style="font-size:13px;color:var(--slate-soft);line-height:1.5;">Extend audit logs, activity history, and task snapshots to unlimited rolling windows for compliance needs.</p>
+    </div>
+    <div class="addon-card">
+      <h4 style="color:#2B1C17;font-size:17px;margin-bottom:6px;">🔒 HIPAA Compliance Pack</h4>
+      <p style="color:var(--green);font-family:var(--mono);font-size:13px;margin-bottom:8px;">+$99 / month</p>
+      <p style="font-size:13px;color:var(--slate-soft);line-height:1.5;">Business Associate Agreement (BAA), PHI data isolation, end-to-end audit trail, and dedicated encryption keys.</p>
+    </div>
+  </div>
+
+  <!-- Startup Program -->
+  <div class="startup-box">
+    <h3 style="font-family:var(--display);font-size:24px;color:#2B1C17;margin-bottom:10px;">🚀 Waypoint for Early-Stage Startups</h3>
+    <p style="color:var(--slate-soft);font-size:14.5px;line-height:1.7;margin-bottom:16px;">If your company raised under $1M in total funding and was founded within the last 24 months, you qualify for <strong style="color:#2B1C17;">12 months free Team Pro</strong> — full features, no credit card required. Available to YC, Techstars, and bootstrapped founders.</p>
+    <a href="contact.html" class="btn btn-amber">Apply for Startup Credits →</a>
+  </div>
+
+  <!-- 30-day guarantee -->
+  <div class="guarantee">
+    <div style="font-size:48px;margin-bottom:12px;">🛡</div>
+    <h3 style="font-family:var(--display);font-size:26px;color:#2B1C17;margin-bottom:10px;">30-Day Money-Back Guarantee</h3>
+    <p style="color:var(--slate-soft);font-size:15px;max-width:520px;margin:0 auto;">Not happy in the first 30 days? Email us and we'll issue a full refund — no questions asked, no forms, no call required.</p>
+  </div>
+
+  <!-- Customer Testimonials -->
+  <h2 style="font-family:var(--display);font-size:32px;margin-top:60px;margin-bottom:20px;text-align:center;">What Customers Say About Pricing</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <p style="color:var(--slate-soft);font-size:14px;line-height:1.6;margin-bottom:16px;">"Team Pro pays for itself in the first week. We stopped a $20K project delay by catching a blocked dependency before our sprint review."</p>
+      <div style="font-size:13px;font-weight:600;color:#2B1C17;">Kai Mercer</div>
+      <div style="font-size:11.5px;color:var(--slate-soft);">VP Engineering, Northwind</div>
+    </div>
+    <div class="testi-card">
+      <p style="color:var(--slate-soft);font-size:14px;line-height:1.6;margin-bottom:16px;">"We migrated from Jira Premium (which was $2,400/yr for our 8-person team) and saved over $1,600 annually while getting better features."</p>
+      <div style="font-size:13px;font-weight:600;color:#2B1C17;">Aiko Lindqvist</div>
+      <div style="font-size:11.5px;color:var(--slate-soft);">Design Lead, Fernbank</div>
+    </div>
+    <div class="testi-card">
+      <p style="color:var(--slate-soft);font-size:14px;line-height:1.6;margin-bottom:16px;">"The Enterprise tier's dedicated Slack support channel resolved a critical prod incident in under 8 minutes. Worth every dollar."</p>
+      <div style="font-size:13px;font-weight:600;color:#2B1C17;">Riya Thakur</div>
+      <div style="font-size:11.5px;color:var(--slate-soft);">CTO, Alta Health</div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <h2 style="font-family:var(--display);font-size:32px;margin-top:60px;margin-bottom:8px;text-align:center;">Frequently Asked Questions</h2>
+  <div class="faq">
+    <details class="faq-item">
+      <summary>Can I switch plans mid-subscription?</summary>
+      <p>Yes — you can upgrade or downgrade at any time. Upgrades take effect instantly and are prorated. Downgrades apply at the next billing cycle.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Do you charge per project or per seat?</summary>
+      <p>Team Pro and Enterprise are billed per seat (team member), not per project. Starter is free up to 5 members and 3 projects.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is there a free trial for Team Pro?</summary>
+      <p>Yes — all Team Pro plans include a 14-day free trial, no credit card required. You can invite your full team and test all features before committing.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Do stakeholder read-only links count as seats?</summary>
+      <p>No. Stakeholder links are unlimited and do not consume paid seat licenses. Clients, investors, and executives can view boards for free.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What payment methods do you accept?</summary>
+      <p>We accept all major credit cards (Visa, Mastercard, Amex), ACH bank transfer (US), and wire transfer for Enterprise annual contracts.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is Waypoint GDPR compliant?</summary>
+      <p>Yes. All customer data is stored in EU or US-West regions depending on your account preferences. We offer Data Processing Agreements (DPA) on request for Team Pro and Enterprise plans.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can I export all my data if I cancel?</summary>
+      <p>Absolutely. You can export all tasks, comments, attachments, and audit logs in JSON or CSV at any time, including up to 30 days after cancellation.</p>
+    </details>
+  </div>
+
+  <!-- Enterprise CTA -->
+  <div class="enterprise-cta">
+    <h2 style="font-family:var(--display);font-size:28px;color:#fff;margin-bottom:10px;text-align:center;">Need a custom Enterprise contract?</h2>
+    <p style="color:var(--slate-soft);font-size:15px;margin-bottom:24px;max-width:520px;margin-left:auto;margin-right:auto;">Our solutions engineering team will design a migration plan, SSO setup, and SLA contract tailored to your organization's exact needs.</p>
+    <a href="contact.html" class="btn btn-amber" style="font-size:15px;padding:13px 28px;">Talk to Sales →</a>
+  </div>
+  <!-- Competitor Comparison -->
+  <h2 style="font-family:var(--display);font-size:32px;margin:60px 0 20px;text-align:center;">How Waypoint Compares</h2>
+  <table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:48px;text-align:left;">
+    <thead>
+      <tr style="border-bottom:1px solid var(--line-dark);">
+        <th style="padding:14px 20px;font-family:var(--mono);font-size:12px;color:var(--slate-soft);letter-spacing:.05em;">FEATURE</th>
+        <th style="padding:14px 20px;font-family:var(--mono);font-size:12px;color:var(--amber);letter-spacing:.05em;">WAYPOINT PRO</th>
+        <th style="padding:14px 20px;font-family:var(--mono);font-size:12px;color:var(--slate-soft);letter-spacing:.05em;">JIRA PREMIUM</th>
+        <th style="padding:14px 20px;font-family:var(--mono);font-size:12px;color:var(--slate-soft);letter-spacing:.05em;">LINEAR</th>
+        <th style="padding:14px 20px;font-family:var(--mono);font-size:12px;color:var(--slate-soft);letter-spacing:.05em;">ASANA BUSINESS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-bottom:1px solid rgba(48,45,85,.5);">
+        <td style="padding:14px 20px;">Monthly Price / Seat</td>
+        <td style="padding:14px 20px;color:var(--amber);font-weight:700;">$14</td>
+        <td style="padding:14px 20px;color:var(--slate-soft);">$17.50</td>
+        <td style="padding:14px 20px;color:var(--slate-soft);">$8</td>
+        <td style="padding:14px 20px;color:var(--slate-soft);">$24.99</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(48,45,85,.5);">
+        <td style="padding:14px 20px;">Real-Time WebSocket Sync</td>
+        <td style="padding:14px 20px;color:var(--green);">✓</td>
+        <td style="padding:14px 20px;color:var(--coral);">✗</td>
+        <td style="padding:14px 20px;color:var(--green);">✓</td>
+        <td style="padding:14px 20px;color:var(--coral);">✗</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(48,45,85,.5);">
+        <td style="padding:14px 20px;">Self-Healing Dependencies</td>
+        <td style="padding:14px 20px;color:var(--green);">✓</td>
+        <td style="padding:14px 20px;color:var(--coral);">✗</td>
+        <td style="padding:14px 20px;color:var(--coral);">✗</td>
+        <td style="padding:14px 20px;color:var(--coral);">✗</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(48,45,85,.5);">
+        <td style="padding:14px 20px;">Free Stakeholder Links</td>
+        <td style="padding:14px 20px;color:var(--green);">✓ Unlimited</td>
+        <td style="padding:14px 20px;color:var(--coral);">✗</td>
+        <td style="padding:14px 20px;color:var(--coral);">✗</td>
+        <td style="padding:14px 20px;color:var(--slate-soft);">Limited</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(48,45,85,.5);">
+        <td style="padding:14px 20px;">1-Click Jira Migration</td>
+        <td style="padding:14px 20px;color:var(--green);">✓</td>
+        <td style="padding:14px 20px;color:var(--slate-soft);">N/A</td>
+        <td style="padding:14px 20px;color:var(--green);">✓</td>
+        <td style="padding:14px 20px;color:var(--coral);">✗</td>
+      </tr>
+      <tr>
+        <td style="padding:14px 20px;">SOC2 Type II + HIPAA</td>
+        <td style="padding:14px 20px;color:var(--green);">✓ Enterprise</td>
+        <td style="padding:14px 20px;color:var(--green);">✓</td>
+        <td style="padding:14px 20px;color:var(--coral);">✗</td>
+        <td style="padding:14px 20px;color:var(--green);">✓</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Usage-Based Transparency -->
+  <div style="background:var(--ink-2);border:1px solid var(--line-dark);border-radius:16px;padding:36px;margin-bottom:48px;text-align:left;">
+    <h3 style="font-family:var(--display);font-size:24px;color:#2B1C17;margin-bottom:12px;">💡 Usage-Based Billing Transparency</h3>
+    <p style="color:var(--slate-soft);font-size:14.5px;line-height:1.7;margin-bottom:20px;">Unlike other tools that charge per project, Waypoint charges only per active team member seat. Archived projects, read-only guest links, and API integrations are all completely free and never count toward your bill.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+      <div style="background:var(--paper);border:1px solid var(--line-dark);border-radius:10px;padding:16px;text-align:center;">
+        <div style="font-size:22px;margin-bottom:4px;">✅</div>
+        <p style="font-size:13px;color:var(--slate-soft);">Unlimited Projects</p>
+      </div>
+      <div style="background:var(--paper);border:1px solid var(--line-dark);border-radius:10px;padding:16px;text-align:center;">
+        <div style="font-size:22px;margin-bottom:4px;">✅</div>
+        <p style="font-size:13px;color:var(--slate-soft);">Free Read-Only Guest Links</p>
+      </div>
+      <div style="background:var(--paper);border:1px solid var(--line-dark);border-radius:10px;padding:16px;text-align:center;">
+        <div style="font-size:22px;margin-bottom:4px;">✅</div>
+        <p style="font-size:13px;color:var(--slate-soft);">No Per-Project or Per-Board Fees</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trusted by logos -->
+  <h2 style="font-family:var(--display);font-size:32px;margin-bottom:24px;text-align:center;">Teams That Chose Waypoint Over Competitors</h2>
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:48px;text-align:center;">
+    <div style="background:var(--ink-2);border:1px solid var(--line-dark);border-radius:10px;padding:16px;font-family:var(--mono);font-size:12.5px;color:var(--slate-soft);">Northwind</div>
+    <div style="background:var(--ink-2);border:1px solid var(--line-dark);border-radius:10px;padding:16px;font-family:var(--mono);font-size:12.5px;color:var(--slate-soft);">Aura AI</div>
+    <div style="background:var(--ink-2);border:1px solid var(--line-dark);border-radius:10px;padding:16px;font-family:var(--mono);font-size:12.5px;color:var(--slate-soft);">Fernbank</div>
+    <div style="background:var(--ink-2);border:1px solid var(--line-dark);border-radius:10px;padding:16px;font-family:var(--mono);font-size:12.5px;color:var(--slate-soft);">Alta Health</div>
+    <div style="background:var(--ink-2);border:1px solid var(--line-dark);border-radius:10px;padding:16px;font-family:var(--mono);font-size:12.5px;color:var(--slate-soft);">Vercel Ops</div>
+    <div style="background:var(--ink-2);border:1px solid var(--line-dark);border-radius:10px;padding:16px;font-family:var(--mono);font-size:12.5px;color:var(--slate-soft);">DogLabs</div>
+  </div>
+
+  <!-- Final CTA -->
+  <div style="background:linear-gradient(135deg,rgba(193,53,44,.14),rgba(47,111,143,.09));border:1px solid rgba(193,53,44,.3);border-radius:20px;padding:56px;text-align:center;margin-bottom:80px;">
+    <h2 style="font-family:var(--display);font-size:36px;color:#fff;margin-bottom:14px;text-align:center;">Start Your Free 14-Day Trial Today</h2>
+    <p style="color:var(--slate-soft);font-size:16px;margin-bottom:28px;max-width:480px;margin-left:auto;margin-right:auto;">No credit card. No lock-in. Full Team Pro access for your entire team for 14 days.</p>
+    <div style="display:flex;gap:14px;justify-content:center;">
+      <a href="contact.html" class="btn btn-amber" style="font-size:15px;padding:14px 32px;">Start Free Trial →</a>
+      <a href="contact.html" class="btn btn-outline" style="font-size:15px;padding:14px 32px;">Talk to Sales</a>
+    </div>
+  </div>
+</div>
+
+  <!-- PROFESSIONAL FOOTER -->
+  <footer style="border-top:1px solid #991B1B;margin-top:80px;background:#B91C1C;">
+    <div style="max-width:1180px;margin:0 auto;padding:64px 32px 48px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:48px;">
+      <div>
+        <p style="font-size:13.5px;color:var(--slate-soft);line-height:1.7;margin-bottom:20px;max-width:260px;">The async project management platform for engineering and product teams who ship fast and hate status meetings.</p>
+        <div style="display:flex;gap:10px;">
+          <a href="https://twitter.com" target="_blank" style="width:36px;height:36px;background:var(--ink-2);border:1px solid var(--line-dark);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--slate-soft);" title="X / Twitter">&#x1D54F;</a>
+          <a href="https://github.com" target="_blank" style="width:36px;height:36px;background:var(--ink-2);border:1px solid var(--line-dark);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--slate-soft);" title="GitHub">&#9322;</a>
+          <a href="https://discord.com" target="_blank" style="width:36px;height:36px;background:var(--ink-2);border:1px solid var(--line-dark);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--slate-soft);" title="Discord">&#9678;</a>
+          <a href="https://linkedin.com" target="_blank" style="width:36px;height:36px;background:var(--ink-2);border:1px solid var(--line-dark);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--slate-soft);" title="LinkedIn">in</a>
+        </div>
+        <div style="margin-top:24px;">
+          <p style="font-size:12px;color:var(--slate-soft);margin-bottom:8px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;">Get product updates</p>
+          <form style="display:flex;gap:6px;" onsubmit="event.preventDefault();alert('Subscribed!');">
+            <input type="email" placeholder="you@company.com" required style="flex:1;padding:9px 12px;background:var(--ink-2);border:1px solid var(--line-dark);border-radius:7px;color:#2B1C17;font-size:13px;outline:none;min-width:0;">
+            <button type="submit" style="padding:9px 14px;background:var(--amber);color:#FFF8F2;border:none;border-radius:7px;font-size:13px;font-weight:700;cursor:pointer;">&#8594;</button>
+          </form>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-size:12px;font-family:var(--mono);color:var(--slate-soft);letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px;">Product</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:11px;">
+          <li><a href="index.html" style="font-size:14px;color:var(--slate);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">Flight Board</a></li>
+          <li><a href="workflow.html" style="font-size:14px;color:var(--slate);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">Workflow Engine</a></li>
+          <li><a href="projects.html" style="font-size:14px;color:var(--slate);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">Projects</a></li>
+          <li><a href="pricing.html" style="font-size:14px;color:var(--slate);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">Integrations</a></li>
+          <li><a href="pricing.html" style="font-size:14px;color:var(--slate);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">Roadmap</a></li>
+          <li><a href="pricing.html" style="font-size:14px;color:var(--slate);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">Changelog</a></li>
+          <li><a href="pricing.html" style="font-size:14px;color:var(--slate);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">API Docs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-size:12px;font-family:var(--mono);color:var(--slate-soft);letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px;">Solutions</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:11px;">
+          <li><a href="projects.html" style="font-size:14px;color:var(--slate);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">For Engineering</a></li>
+          <li><a href="projects.html" style="font-size:14px;color:var(--slate);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">For Product Teams</a></li>
+          <li><a href="projects.html" style="font-size:14px;color:var(--slate);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">For Design Ops</a></li>
+          <li><a href="pricing.html" style="font-size:14px;color:var(--slate);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">For Enterprise</a></li>
+          <li><a href="pricing.html" style="font-size:14px;color:var(--slate);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">For Startups</a></li>
+          <li><a href="pricing.html" style="font-size:14px;color:var(--slate);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">Compare Plans</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-size:12px;font-family:var(--mono);color:var(--slate-soft);letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px;">Company</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:11px;">
+          <li><a href="about.html" style="font-size:14px;color:var(--slate);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">About Us</a></li>
+          <li><a href="about.html" style="font-size:14px;color:var(--slate);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">Careers <span style="font-size:10px;background:var(--green);color:#FFF8F2;padding:1px 6px;border-radius:4px;font-weight:700;margin-left:4px;">3 Open</span></a></li>
+          <li><a href="about.html" style="font-size:14px;color:var(--slate);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">Blog</a></li>
+          <li><a href="about.html" style="font-size:14px;color:var(--slate);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">Press &amp; Media</a></li>
+          <li><a href="contact.html" style="font-size:14px;color:var(--slate);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">Contact Us</a></li>
+          <li><a href="about.html" style="font-size:14px;color:var(--slate);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">Investors</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-size:12px;font-family:var(--mono);color:var(--slate-soft);letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px;">Legal &amp; Trust</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:11px;">
+          <li><a href="#" style="font-size:14px;color:var(--slate);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">Privacy Policy</a></li>
+          <li><a href="#" style="font-size:14px;color:var(--slate);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">Terms of Service</a></li>
+          <li><a href="#" style="font-size:14px;color:var(--slate);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">Cookie Policy</a></li>
+          <li><a href="#" style="font-size:14px;color:var(--slate);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">Security</a></li>
+          <li><a href="#" style="font-size:14px;color:var(--slate);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">SOC2 Report</a></li>
+          <li><a href="#" style="font-size:14px;color:var(--slate);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">DPA / GDPR</a></li>
+        </ul>
+      </div>
+    </div>
+    <div style="border-top:1px solid var(--line-dark);">
+      <div style="max-width:1180px;margin:0 auto;padding:20px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <p style="font-size:13px;color:var(--slate-soft);">&#169; 2026 Waypoint Technologies Inc. All rights reserved. &middot; Incorporated in Delaware, USA</p>
+        <div style="display:flex;gap:16px;align-items:center;">
+          <span style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--slate-soft);font-family:var(--mono);">
+            <span style="width:8px;height:8px;background:var(--green);border-radius:50%;display:inline-block;"></span>
+            All systems operational
+          </span>
+          <span style="width:1px;height:16px;background:var(--line-dark);display:inline-block;"></span>
+          <a href="#" style="font-size:13px;color:var(--slate-soft);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">&#127482;&#127480; English</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+

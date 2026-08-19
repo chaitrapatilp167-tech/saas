@@ -1,0 +1,426 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0a0d12;
+      --bg-soft:#10171d;
+      --panel:#121c24;
+      --panel-strong:#17232d;
+      --panel-alt:#0f171e;
+      --line:rgba(255,255,255,0.08);
+      --line-strong:rgba(255,255,255,0.14);
+      --text:#edf4ff;
+      --muted:#9aaab8;
+      --muted-strong:#c9d8e7;
+      --brand:#b91c1c;
+      --brand-soft:#d03636;
+      --teal:#1fb8a8;
+      --teal-soft:#66f0d5;
+      --cyan:#3ba4d8;
+      --green:#3ccb8f;
+      --coral:#e56b7d;
+      --amber:#f8fafc;
+      --display:'Space Grotesk',sans-serif;
+      --body:'Inter',sans-serif;
+      --mono:'JetBrains Mono',monospace;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:var(--body); background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; }
+    img { max-width:100%; display:block; }
+    .wrap { max-width:1180px; margin:0 auto; padding:0 32px; }
+    .nav { position:sticky; top:0; z-index:50; padding:20px 0; background:var(--brand); border-bottom:1px solid rgba(110,0,0,0.7); color:#fff; }
+    .nav-inner { max-width:1180px; margin:0 auto; padding:0 32px; display:flex; align-items:center; justify-content:space-between; }
+    .logo { font-family:var(--display); font-weight:700; font-size:19px; letter-spacing:-0.03em; color:#fff; }
+    .brand-lockup { display:inline-flex; align-items:center; gap:10px; }
+    .brand-lockup img { width:140px; height:auto; object-fit:contain; border-radius:8px; display:block; filter:brightness(0) invert(1); }
+    .nav-links { display:flex; align-items:center; gap:32px; font-size:14.5px; color:rgba(255,255,255,0.85); }
+    .nav-links a:hover { color:#fff; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:11px 20px; border-radius:10px; font-size:14.5px; font-weight:600; cursor:pointer; border:none; transition:transform .15s ease, filter .15s ease; }
+    .btn:hover { filter:brightness(1.02); }
+    .btn:active { transform:translateY(1px); }
+    .btn-amber { background:var(--amber); color:#0d1a1a; }
+
+    .hero { padding:84px 0 42px; text-align:center; }
+    .hero h1 { font-family:var(--display); font-size:clamp(42px,5vw,66px); line-height:1.02; letter-spacing:-0.045em; color:#fff; margin-bottom:18px; }
+    .hero p { font-size:18px; color:var(--muted); max-width:660px; margin:0 auto; line-height:1.7; }
+
+    .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:42px; }
+    .stat-box { padding:26px 18px; background:linear-gradient(180deg, rgba(17,27,35,0.98), rgba(14,21,29,0.96)); border:1px solid var(--line); border-radius:16px; text-align:center; }
+    .stat-num { font-family:var(--display); font-size:38px; letter-spacing:-0.04em; margin-bottom:8px; }
+    .stat-label { font-size:13px; color:var(--muted); }
+
+    .story-grid { display:grid; grid-template-columns:1.1fr 0.9fr; gap:22px; margin-top:50px; }
+    .card, .info-box, .quote-box, .team-card, .value-card, .culture-card, .press-card, .timeline-item, .cta-box, .footer-panel { background:linear-gradient(180deg, rgba(17,27,35,0.98), rgba(14,21,29,0.96)); border:1px solid var(--line); border-radius:18px; box-shadow:0 18px 40px -26px rgba(0,0,0,0.7); }
+    .card { padding:30px 28px; }
+    .card h2, .section-head h2 { font-family:var(--display); font-size:32px; letter-spacing:-0.04em; color:#fff; }
+    .card p { color:var(--muted); line-height:1.8; font-size:15px; margin-top:14px; }
+    .list { margin-top:18px; display:flex; flex-direction:column; gap:12px; }
+    .list-item { display:flex; gap:10px; font-size:15px; color:var(--muted-strong); line-height:1.6; }
+    .list-item strong { color:#fff; }
+    .dot { width:8px; height:8px; border-radius:50%; background:var(--green); margin-top:9px; flex-shrink:0; }
+
+    .summary-strip { margin-top:44px; padding:24px 28px; border:1px solid var(--line); border-radius:18px; background:rgba(255,255,255,0.02); }
+    .summary-strip p { color:var(--muted); line-height:1.8; font-size:15px; }
+
+    .section { padding-top:60px; }
+    .section-head { margin-bottom:22px; text-align:center; }
+
+    .values-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .value-card { padding:24px 22px; }
+    .value-card .icon { font-size:28px; margin-bottom:12px; }
+    .value-card h3 { font-family:var(--display); font-size:20px; letter-spacing:-0.02em; margin-bottom:8px; }
+    .value-card p { color:var(--muted); line-height:1.7; }
+
+    .team-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+    .team-card { padding:22px 20px; text-align:center; }
+    .avatar { width:86px; height:86px; border-radius:50%; display:grid; place-items:center; margin:0 auto 16px; font-family:var(--display); font-weight:700; font-size:26px; letter-spacing:-0.04em; color:#fff; background:linear-gradient(135deg, var(--brand), var(--cyan)); }
+    .team-card h3 { font-family:var(--display); font-size:22px; letter-spacing:-0.02em; margin-bottom:8px; }
+    .team-card .role { font-size:12px; font-family:var(--mono); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:10px; }
+    .team-card p { font-size:13.5px; color:var(--muted); line-height:1.7; }
+
+    .timeline { margin-top:26px; display:flex; flex-direction:column; gap:18px; }
+    .timeline-item { display:grid; grid-template-columns:120px 1fr; gap:20px; padding:20px 22px; }
+    .timeline-item .year { font-family:var(--mono); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--teal-soft); padding-top:6px; }
+    .timeline-item .content h4 { font-family:var(--display); font-size:20px; margin-bottom:6px; }
+    .timeline-item .content p { color:var(--muted); line-height:1.7; font-size:14px; }
+
+    .culture-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .culture-card { padding:22px 20px; }
+    .culture-card .icon { font-size:28px; margin-bottom:10px; }
+    .culture-card h3 { font-family:var(--display); font-size:20px; margin-bottom:8px; }
+    .culture-card p { color:var(--muted); line-height:1.7; font-size:14px; }
+
+    .press-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .press-card { padding:22px 20px; }
+    .press-card .tag { font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:10px; }
+    .press-card h4 { font-family:var(--display); font-size:20px; letter-spacing:-0.02em; margin-bottom:10px; }
+    .press-card p { color:var(--muted); line-height:1.7; font-size:14px; }
+
+    .investor-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+    .investor-grid .investor { padding:24px 18px; text-align:center; border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,0.02); }
+    .investor strong { display:block; font-size:18px; font-family:var(--display); }
+    .investor span { display:block; margin-top:6px; color:var(--muted); font-size:12px; }
+
+    .cta-box { max-width:1100px; margin:52px auto 0; padding:30px 26px; }
+    .cta-box .inner { display:grid; grid-template-columns:1.2fr .8fr; gap:22px; align-items:center; }
+    .cta-box h3 { font-family:var(--display); font-size:28px; letter-spacing:-0.03em; }
+    .cta-box p { font-size:15px; color:var(--muted); line-height:1.8; }
+    .cta-box .check-list { display:flex; flex-direction:column; gap:10px; margin-top:18px; }
+    .cta-box .check-list li { display:flex; align-items:center; gap:9px; color:var(--muted-strong); }
+    .cta-box .check-list li::before { content:'?'; color:var(--green); font-weight:700; }
+    .cta-card { border:1px solid var(--line); border-radius:14px; padding:22px 18px; text-align:center; background:var(--panel-alt); }
+    .cta-card .icon { font-size:38px; margin-bottom:10px; }
+
+    footer { border-top:1px solid rgba(155,35,35,0.9); margin-top:56px; padding:30px 0 24px; background:linear-gradient(180deg, rgba(185,28,28,0.98), rgba(146,17,17,0.98)); }
+    .footer-inner { max-width:1180px; margin:0 auto; padding:0 32px; display:grid; grid-template-columns:1.4fr repeat(4,1fr); gap:28px; }
+    .footer-brand p { color:rgba(255,255,255,0.76); font-size:14px; line-height:1.7; max-width:260px; margin:16px 0 20px; }
+    .footer-socials { display:flex; gap:8px; }
+    .footer-social { width:34px; height:34px; display:grid; place-items:center; border-radius:8px; border:1px solid rgba(255,255,255,0.14); color:rgba(255,255,255,0.8); }
+    .footer-title { font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.72); margin-bottom:14px; font-family:var(--mono); }
+    .footer-list { display:flex; flex-direction:column; gap:10px; font-size:14px; color:rgba(255,255,255,0.86); }
+    .footer-bottom { max-width:1180px; margin:18px auto 0; padding:18px 32px 0; border-top:1px solid rgba(255,255,255,0.14); display:flex; align-items:center; justify-content:space-between; gap:12px; color:rgba(255,255,255,0.74); font-size:12.5px; }
+
+    @media (max-width:980px){
+      .stats-grid, .values-grid, .team-grid, .culture-grid, .press-grid, .investor-grid, .footer-inner { grid-template-columns:1fr 1fr; }
+      .story-grid, .cta-box .inner { grid-template-columns:1fr; }
+      .nav-links { display:none; }
+    }
+    @media (max-width:640px){
+      .wrap, .nav-inner, .footer-inner, .footer-bottom { padding-left:20px; padding-right:20px; }
+      .stats-grid, .values-grid, .team-grid, .culture-grid, .press-grid, .investor-grid, .footer-inner { grid-template-columns:1fr; }
+      .timeline-item { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="logo">
+        <a href="index.html" class="brand-lockup"><img src="stackly_.webp" alt="Brand logo" /></a>
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="workflow.html">Workflow</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <a href="index.html" class="btn btn-amber">Log in</a>
+    </div>
+  </nav>
+
+  <div class="wrap hero">
+    <h1>Building software teams that move with clarity.</h1>
+    <p>Waypoint grew from a simple belief: work should be visible, shared, and alive. We help product, design, and engineering teams ship faster without the chaos of stale updates and status meetings.</p>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-num" style="color:var(--amber);">40,000+</div>
+        <div class="stat-label">live projects</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" style="color:var(--cyan);">6,200+</div>
+        <div class="stat-label">teams global</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" style="color:var(--green);">99.99%</div>
+        <div class="stat-label">uptime SLA</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" style="color:var(--coral);">92%</div>
+        <div class="stat-label">on-time delivery</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="story-grid">
+      <div class="card">
+        <h2>Our founding story</h2>
+        <p>Waypoint was created in 2023 after three engineering leaders watched the same Monday ritual unfold across their organizations: update the spreadsheet, chase teammates in Slack, and reconstruct project status from memory.</p>
+        <p>We wanted a simpler model. One shared board where work moved in real time, dependencies surfaced automatically, and teams could trust what they were seeing without another status call.</p>
+      </div>
+      <div class="card">
+        <h2>Operating principles</h2>
+        <div class="list">
+          <div class="list-item"><span class="dot"></span><div><strong>Zero meeting debt:</strong> status is live, not reconstructed.</div></div>
+          <div class="list-item"><span class="dot"></span><div><strong>Self-healing schedules:</strong> dependencies update the plan automatically.</div></div>
+          <div class="list-item"><span class="dot"></span><div><strong>Radical transparency:</strong> every team sees the same reality in real time.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-strip">
+      <p>Today, Waypoint powers product and engineering organizations that want less friction and more momentum. We believe the best teams are not the ones with the longest meeting agendas ? they are the ones with the clearest shared view of work.</p>
+    </div>
+  </div>
+
+  <div class="wrap section">
+    <div class="section-head">
+      <h2>What we stand for</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="icon">?</div>
+        <h3>Velocity without drag</h3>
+        <p>We optimize for decisions made in context and work that moves without constant human intervention.</p>
+      </div>
+      <div class="value-card">
+        <div class="icon">??</div>
+        <h3>Quality by default</h3>
+        <p>Every feature is built to be resilient, observable, and trustworthy even when teams are scaling fast.</p>
+      </div>
+      <div class="value-card">
+        <div class="icon">??</div>
+        <h3>Trust by default</h3>
+        <p>Shared outcomes require shared signal. We make context visible so teams can act quickly and confidently.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap section">
+    <div class="section-head">
+      <h2>Leadership team</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="avatar">K</div>
+        <h3>Kai Mercer</h3>
+        <div class="role" style="color:var(--amber);">Co-Founder & CEO</div>
+        <p>Former engineering leader at a global product company, building ambitious distributed software teams.</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar" style="background:linear-gradient(135deg, var(--cyan), var(--teal));">A</div>
+        <h3>Aiko Lindqvist</h3>
+        <div class="role" style="color:var(--teal-soft);">Co-Founder & Head of Product</div>
+        <p>Focused on elegant interfaces, workflow clarity, and product experiences that reduce operational noise.</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar" style="background:linear-gradient(135deg, var(--green), var(--teal));">R</div>
+        <h3>Riya Thakur</h3>
+        <div class="role" style="color:var(--green);">Head of Infrastructure</div>
+        <p>Leads the standards around reliability, scalability, and secure, observable systems at enterprise scale.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap section">
+    <div class="section-head">
+      <h2>Company journey</h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="year">Q1 2023</div>
+        <div class="content">
+          <h4>Waypoint founded</h4>
+          <p>We built the first prototype to replace spreadsheet-driven project reporting for engineering teams.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="year">Q4 2023</div>
+        <div class="content">
+          <h4>Series A</h4>
+          <p>Raised $12M to expand the core product, launch integrations, and support faster global onboarding.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="year">Q2 2025</div>
+        <div class="content">
+          <h4>SOC2 certified</h4>
+          <p>Passed security reviews and introduced SAML SSO, SCIM provisioning, and stronger enterprise controls.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="year">2026</div>
+        <div class="content">
+          <h4>Global scale</h4>
+          <p>Waypoint now powers 40,000+ active projects across more than 6,200 teams around the world.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap section">
+    <div class="section-head">
+      <h2>Culture that supports great work</h2>
+    </div>
+    <div class="culture-grid">
+      <div class="culture-card">
+        <div class="icon">??</div>
+        <h3>Remote-first</h3>
+        <p>We operate asynchronously across time zones, with strong documentation and clear ownership.</p>
+      </div>
+      <div class="culture-card">
+        <div class="icon">??</div>
+        <h3>Open by default</h3>
+        <p>We contribute back to the developer ecosystem and engage openly with partners, customers, and communities.</p>
+      </div>
+      <div class="culture-card">
+        <div class="icon">??</div>
+        <h3>Keep learning</h3>
+        <p>Every teammate gets a development budget and time to keep building meaningful expertise.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap section">
+    <div class="section-head">
+      <h2>Backed by world-class investors</h2>
+    </div>
+    <div class="investor-grid">
+      <div class="investor"><strong>Sequoia</strong><span>Lead Series A</span></div>
+      <div class="investor"><strong>Accel</strong><span>Seed partner</span></div>
+      <div class="investor"><strong>YC</strong><span>W23 alumni</span></div>
+      <div class="investor"><strong>Angel Collective</strong><span>Product leaders</span></div>
+    </div>
+  </div>
+
+  <div class="wrap section">
+    <div class="section-head">
+      <h2>Recognition</h2>
+    </div>
+    <div class="press-grid">
+      <div class="press-card">
+        <div class="tag" style="color:var(--amber);">TechCrunch</div>
+        <h4>Redefining how product teams ship software</h4>
+        <p>Featured for replacing meeting-heavy status reporting with real-time execution visibility.</p>
+      </div>
+      <div class="press-card">
+        <div class="tag" style="color:var(--cyan);">Forbes</div>
+        <h4>Top SaaS innovators to watch</h4>
+        <p>Recognized for a sharp product focus, strong revenue growth, and a highly reliable customer experience.</p>
+      </div>
+      <div class="press-card">
+        <div class="tag" style="color:var(--green);">G2</div>
+        <h4>#1 leader in agile project management</h4>
+        <p>Rated by customers for fast adoption, useful telemetry, and better cross-functional visibility.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="cta-box">
+      <div class="inner">
+        <div>
+          <h3>Join the teams building with less friction.</h3>
+          <p>Whether you?re scaling a product org or modernizing operations, Waypoint helps keep work moving in the open and on time.</p>
+          <ul class="check-list">
+            <li>Shared planning and live execution visibility</li>
+            <li>Automated dependencies and delivery forecasting</li>
+            <li>Built for product, engineering, and design teams</li>
+          </ul>
+        </div>
+        <div class="cta-card">
+          <div class="icon">?</div>
+          <p>Ready to see it in action?</p>
+          <a href="contact.html" class="btn btn-amber" style="width:100%;">Talk to sales</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo"><a href="index.html" class="brand-lockup"><img src="stackly_.webp" alt="Brand logo" /></a></div>
+        <p>The calm, shared workspace for teams who want every project to move with confidence.</p>
+        <div class="footer-socials">
+          <a class="footer-social" href="https://twitter.com" target="_blank" aria-label="X">X</a>
+          <a class="footer-social" href="https://github.com" target="_blank" aria-label="GitHub">GH</a>
+          <a class="footer-social" href="https://discord.com" target="_blank" aria-label="Discord">D</a>
+          <a class="footer-social" href="https://linkedin.com" target="_blank" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Product</div>
+        <ul class="footer-list">
+          <li><a href="index.html">Flight Board</a></li>
+          <li><a href="workflow.html">Workflow</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Company</div>
+        <ul class="footer-list">
+          <li><a href="about.html">About</a></li>
+          <li><a href="about.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="about.html">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Resources</div>
+        <ul class="footer-list">
+          <li><a href="#">Docs</a></li>
+          <li><a href="#">API</a></li>
+          <li><a href="#">Security</a></li>
+          <li><a href="#">Privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Legal</div>
+        <ul class="footer-list">
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Cookies</a></li>
+          <li><a href="#">DPA</a></li>
+          <li><a href="#">GDPR</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026</span>
+      <span>All systems operational</span>
+    </div>
+  </footer>
+</body>
+</html>

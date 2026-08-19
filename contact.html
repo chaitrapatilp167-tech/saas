@@ -1,0 +1,410 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0a0d12;
+      --bg-soft:#10171d;
+      --panel:#121c24;
+      --panel-strong:#17232d;
+      --panel-alt:#0f171e;
+      --line:rgba(255,255,255,0.08);
+      --line-strong:rgba(255,255,255,0.14);
+      --text:#edf4ff;
+      --muted:#9aaab8;
+      --muted-strong:#c9d8e7;
+      --brand:#b91c1c;
+      --teal:#1fb8a8;
+      --teal-soft:#66f0d5;
+      --cyan:#3ba4d8;
+      --green:#3ccb8f;
+      --coral:#e56b7d;
+      --amber:#f8fafc;
+      --display:'Space Grotesk',sans-serif;
+      --body:'Inter',sans-serif;
+      --mono:'JetBrains Mono',monospace;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:var(--body); background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; }
+    img { max-width:100%; display:block; }
+    .wrap { max-width:1180px; margin:0 auto; padding:0 32px; }
+    .nav { position:sticky; top:0; z-index:50; padding:20px 0; background:var(--brand); border-bottom:1px solid rgba(110,0,0,0.7); color:#fff; }
+    .nav-inner { max-width:1180px; margin:0 auto; padding:0 32px; display:flex; align-items:center; justify-content:space-between; }
+    .logo { font-family:var(--display); font-weight:700; font-size:19px; letter-spacing:-0.03em; color:#fff; }
+    .brand-lockup { display:inline-flex; align-items:center; gap:10px; }
+    .brand-lockup img { width:140px; height:auto; object-fit:contain; border-radius:8px; display:block; filter:brightness(0) invert(1); }
+    .nav-links { display:flex; align-items:center; gap:32px; font-size:14.5px; color:rgba(255,255,255,0.85); }
+    .nav-links a:hover { color:#fff; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:11px 20px; border-radius:10px; font-size:14.5px; font-weight:600; cursor:pointer; border:none; transition:transform .15s ease, filter .15s ease; }
+    .btn:hover { filter:brightness(1.02); }
+    .btn:active { transform:translateY(1px); }
+    .btn-amber { background:var(--amber); color:#0d1a1a; }
+    .btn-outline { background:transparent; border:1px solid var(--line-strong); color:var(--text); }
+    .btn-outline:hover { border-color:rgba(255,255,255,0.38); }
+
+    .hero { padding:84px 0 48px; text-align:center; }
+    .hero h1 { font-family:var(--display); font-size:clamp(44px,5vw,64px); line-height:1.02; letter-spacing:-0.045em; color:#fff; margin-bottom:18px; }
+    .hero p { font-size:18px; color:var(--muted); max-width:620px; margin:0 auto; line-height:1.7; }
+    .status-bar { display:flex; align-items:center; justify-content:space-between; gap:16px; max-width:1040px; margin:32px auto 0; padding:14px 18px; background:rgba(18,28,36,0.9); border:1px solid var(--line); border-radius:14px; }
+    .status-left { display:flex; align-items:center; gap:10px; flex-wrap:wrap; color:var(--muted-strong); font-size:14px; }
+    .status-dot { width:10px; height:10px; border-radius:50%; background:var(--green); box-shadow:0 0 0 5px rgba(60,203,143,0.12); }
+    .status-link { color:var(--teal-soft); font-family:var(--mono); font-size:12px; letter-spacing:0.02em; }
+
+    .contact-shell { display:grid; grid-template-columns:0.9fr 1.1fr; gap:26px; align-items:start; padding-top:18px; padding-bottom:52px; }
+    .contact-panel, .contact-form, .support-card, .office-card, .faq-box, .cta-box { background:linear-gradient(180deg, rgba(17,27,35,0.98), rgba(14,21,29,0.96)); border:1px solid var(--line); border-radius:18px; box-shadow:0 18px 40px -26px rgba(0,0,0,0.7); }
+    .contact-panel { padding:28px 22px; }
+    .panel-title { font-family:var(--display); font-size:28px; letter-spacing:-0.03em; color:#fff; margin-bottom:18px; }
+    .info-list { display:flex; flex-direction:column; gap:12px; }
+    .info-item { display:flex; align-items:flex-start; gap:12px; padding:14px 0; border-bottom:1px solid var(--line); }
+    .info-item:last-child { border-bottom:none; }
+    .info-icon { width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+    .info-label { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:4px; font-family:var(--mono); }
+    .info-text { font-size:14px; color:var(--text); font-weight:600; line-height:1.5; }
+    .mini-card { margin-top:18px; padding:18px; border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,0.02); }
+    .mini-card h4 { font-family:var(--display); font-size:18px; margin-bottom:8px; letter-spacing:-0.02em; }
+    .mini-card p { font-size:13.5px; color:var(--muted); line-height:1.6; }
+
+    .contact-form { padding:26px 24px; }
+    .form-header { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:22px; }
+    .form-header h3 { font-family:var(--display); font-size:28px; letter-spacing:-0.03em; color:#fff; }
+    .form-header span { font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--teal-soft); }
+    .field { margin-bottom:16px; }
+    .field label { display:block; font-size:12.5px; color:var(--muted); margin-bottom:7px; font-weight:500; letter-spacing:0.01em; }
+    .field input, .field textarea, .field select { width:100%; padding:12px 13px; background:var(--bg-soft); border:1px solid var(--line); border-radius:10px; color:var(--text); font-family:inherit; font-size:14px; outline:none; transition:border-color .15s ease, box-shadow .15s ease; }
+    .field input::placeholder, .field textarea::placeholder { color:#7d8e9c; }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color:rgba(102,240,213,0.7); box-shadow:0 0 0 3px rgba(31,184,168,0.12); }
+    .field textarea { min-height:120px; resize:vertical; }
+    .split { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .submit-btn { width:100%; padding:13px 18px; margin-top:8px; font-size:15px; }
+    .form-note { margin-top:12px; text-align:center; font-size:12.5px; color:var(--muted); }
+
+    .section-wrap { padding-top:56px; }
+    .section-head { margin-bottom:22px; }
+    .section-head h2 { font-family:var(--display); font-size:32px; letter-spacing:-0.04em; color:#fff; text-align:center; }
+    .support-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; padding:8px 0 0; }
+    .support-card { padding:22px 20px; }
+    .support-card .metric { font-family:var(--display); font-size:32px; letter-spacing:-0.04em; margin-bottom:6px; }
+    .support-card h4 { font-family:var(--display); font-size:18px; letter-spacing:-0.02em; color:#fff; margin-bottom:8px; }
+    .support-card p { font-size:13.5px; color:var(--muted); line-height:1.6; }
+    .office-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .office-card { padding:22px 20px; }
+    .office-card .flag { font-size:28px; margin-bottom:12px; }
+    .office-card h4 { font-family:var(--display); font-size:22px; letter-spacing:-0.02em; color:#fff; margin-bottom:8px; }
+    .office-card .tag { font-size:12px; font-family:var(--mono); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:8px; display:inline-block; }
+    .office-card p { font-size:13.5px; color:var(--muted); line-height:1.6; }
+
+    .faq-box { padding:0; overflow:hidden; }
+    .faq-item { padding:0 22px; border-bottom:1px solid var(--line); }
+    .faq-item:last-child { border-bottom:none; }
+    .faq-item summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 0; font-size:15px; font-weight:600; color:var(--text); }
+    .faq-item summary::-webkit-details-marker { display:none; }
+    .faq-item summary::after { content:'+'; font-family:var(--display); font-size:24px; color:var(--teal-soft); transition:transform .2s ease; }
+    .faq-item[open] summary::after { transform:rotate(45deg); }
+    .faq-item p { padding:0 0 18px; color:var(--muted); font-size:14px; line-height:1.7; }
+
+    .cta-box { padding:30px 26px; margin:52px auto 0; max-width:1100px; }
+    .cta-box .inner { display:grid; grid-template-columns:1.2fr .8fr; gap:20px; align-items:center; }
+    .cta-box h3 { font-family:var(--display); font-size:26px; letter-spacing:-0.03em; color:#fff; margin-bottom:12px; }
+    .cta-box p { font-size:14.5px; color:var(--muted); line-height:1.7; max-width:560px; }
+    .cta-box .check-list { display:flex; flex-direction:column; gap:10px; margin-top:18px; }
+    .cta-box .check-list li { display:flex; align-items:center; gap:9px; color:var(--muted-strong); font-size:14px; }
+    .cta-box .check-list li::before { content:'?'; color:var(--green); font-weight:700; }
+    .cta-box .demo-card { padding:22px 18px; border:1px solid var(--line); border-radius:14px; background:var(--panel-alt); text-align:center; }
+    .cta-box .demo-card .icon { font-size:38px; margin-bottom:10px; }
+    .cta-box .demo-card p { font-size:13.5px; margin-bottom:16px; }
+
+    footer { border-top:1px solid rgba(155,35,35,0.9); margin-top:56px; padding:30px 0 24px; background:linear-gradient(180deg, rgba(185,28,28,0.98), rgba(146,17,17,0.98)); }
+    .footer-inner { max-width:1180px; margin:0 auto; padding:0 32px; display:grid; grid-template-columns:1.4fr repeat(4,1fr); gap:28px; }
+    .footer-brand p { color:rgba(255,255,255,0.76); font-size:14px; line-height:1.7; max-width:260px; margin:16px 0 20px; }
+    .footer-socials { display:flex; gap:8px; }
+    .footer-social { width:34px; height:34px; display:grid; place-items:center; border-radius:8px; border:1px solid rgba(255,255,255,0.14); color:rgba(255,255,255,0.8); }
+    .footer-title { font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.72); margin-bottom:14px; font-family:var(--mono); }
+    .footer-list { display:flex; flex-direction:column; gap:10px; font-size:14px; color:rgba(255,255,255,0.86); }
+    .footer-bottom { max-width:1180px; margin:18px auto 0; padding:18px 32px 0; border-top:1px solid rgba(255,255,255,0.14); display:flex; align-items:center; justify-content:space-between; gap:12px; color:rgba(255,255,255,0.74); font-size:12.5px; }
+
+    @media (max-width:980px) { .contact-shell { grid-template-columns:1fr; } .support-grid, .office-grid, .footer-inner { grid-template-columns:1fr 1fr; } .cta-box .inner { grid-template-columns:1fr; } .nav-links { display:none; } }
+    @media (max-width:640px) { .wrap, .nav-inner, .footer-inner, .footer-bottom { padding-left:20px; padding-right:20px; } .split, .support-grid, .office-grid, .footer-inner { grid-template-columns:1fr; } .status-bar { flex-direction:column; align-items:flex-start; } .form-header { flex-direction:column; align-items:flex-start; } }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="logo">
+        <a href="index.html" class="brand-lockup"><img src="stackly_.webp" alt="Brand logo" /></a>
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="workflow.html">Workflow</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <a href="index.html" class="btn btn-amber">Log in</a>
+    </div>
+  </nav>
+
+  <div class="wrap hero">
+    <h1>Let?s talk about your roadmap.</h1>
+    <p>Whether you need sales help, technical onboarding, or a custom enterprise rollout, our team is ready to help.</p>
+
+    <div class="status-bar">
+      <div class="status-left">
+        <span class="status-dot"></span>
+        <strong>All systems operational</strong>
+        <span>API latency 18ms ? Uptime 99.99% (last 90 days)</span>
+      </div>
+      <a href="#" class="status-link">status.waypoint.io ?</a>
+    </div>
+  </div>
+
+  <div class="wrap contact-shell">
+    <aside class="contact-panel">
+      <h2 class="panel-title">Reach us directly</h2>
+      <div class="info-list">
+        <div class="info-item">
+          <div class="info-icon" style="background:rgba(229,107,125,0.12);">?</div>
+          <div>
+            <div class="info-label">Support</div>
+            <div class="info-text">support@waypoint.io</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon" style="background:rgba(59,164,216,0.12);">??</div>
+          <div>
+            <div class="info-label">Sales</div>
+            <div class="info-text">sales@waypoint.io</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon" style="background:rgba(31,184,168,0.12);">??</div>
+          <div>
+            <div class="info-label">Partnerships</div>
+            <div class="info-text">partnerships@waypoint.io</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon" style="background:rgba(60,203,143,0.12);">?</div>
+          <div>
+            <div class="info-label">Phone</div>
+            <div class="info-text">+1 (555) 019-2231</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon" style="background:rgba(255,255,255,0.06);">?</div>
+          <div>
+            <div class="info-label">Headquarters</div>
+            <div class="info-text"><a href="https://maps.google.com/?q=MMR+Complex,+Chinna+Thirupathi,+near+Chinna+Muniyappan+Kovil,+Salem,+Tamil+Nadu+636008" target="_blank" rel="noreferrer">MMR Complex, Chinna Thirupathi, near Chinna Muniyappan Kovil, Salem, Tamil Nadu 636008</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mini-card">
+        <h4>Enterprise onboarding</h4>
+        <p>White-glove migration support, SSO setup, and dedicated onboarding guidance for large teams and compliance-heavy orgs.</p>
+      </div>
+    </aside>
+
+    <form class="contact-form" onsubmit="event.preventDefault(); this.innerHTML='<div style=\'text-align:center;padding:52px 18px;\'><div style=\'font-size:48px;margin-bottom:12px;\'>?</div><h3 style=\'font-family:Space Grotesk,sans-serif;font-size:26px;letter-spacing:-.04em;color:#fff;margin-bottom:10px;\'>Thanks ? we\'ll be in touch.</h3><p style=\'color:#9aaab8;line-height:1.7;\'>Our team typically replies within one business day.</p></div>'">
+      <div class="form-header">
+        <h3>Send a message</h3>
+        <span>Response within 1 day</span>
+      </div>
+
+      <div class="split">
+        <div class="field">
+          <label for="first_name">First name</label>
+          <input id="first_name" type="text" placeholder="Jamie" required>
+        </div>
+        <div class="field">
+          <label for="last_name">Last name</label>
+          <input id="last_name" type="text" placeholder="Rivera" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">Work email</label>
+        <input id="email" type="email" placeholder="you@company.com" required>
+      </div>
+
+      <div class="field">
+        <label for="company">Company</label>
+        <input id="company" type="text" placeholder="Acme Corp">
+      </div>
+
+      <div class="field">
+        <label for="inquiry">Inquiry type</label>
+        <select id="inquiry">
+          <option>General questions</option>
+          <option>Sales & enterprise plan</option>
+          <option>Technical support</option>
+          <option>Partnerships</option>
+          <option>Feature request</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="message">What can we help with?</label>
+        <textarea id="message" placeholder="Tell us about your team size and what you're looking for" required></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-amber submit-btn">Send Message ?</button>
+      <p class="form-note">No spam. No hard sell. Just a thoughtful response.</p>
+    </form>
+  </div>
+
+  <div class="wrap section-wrap">
+    <div class="section-head">
+      <h2>Fast, reliable support</h2>
+    </div>
+    <div class="support-grid">
+      <div class="support-card">
+        <div class="metric" style="color:var(--coral);">&lt;15 min</div>
+        <h4>Enterprise critical</h4>
+        <p>24/7 on-call support and a dedicated engineering contact for mission-critical incidents.</p>
+      </div>
+      <div class="support-card">
+        <div class="metric" style="color:var(--teal-soft);">&lt;2 hrs</div>
+        <h4>Team Pro</h4>
+        <p>Priority email triage and live in-product help for teams shipping every week.</p>
+      </div>
+      <div class="support-card">
+        <div class="metric" style="color:var(--green);">&lt;24 hrs</div>
+        <h4>Starter</h4>
+        <p>Helpful docs, community support, and direct email assistance for new teams.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap section-wrap">
+    <div class="section-head">
+      <h2>Global offices</h2>
+    </div>
+    <div class="office-grid">
+      <div class="office-card">
+        <div class="flag">????</div>
+        <h4>San Francisco</h4>
+        <span class="tag" style="color:var(--teal-soft);">Global HQ</span>
+        <p>500 Howard Street, Suite 400<br>San Francisco, CA 94105</p>
+      </div>
+      <div class="office-card">
+        <div class="flag">????</div>
+        <h4>London</h4>
+        <span class="tag" style="color:var(--cyan);">EMEA</span>
+        <p>100 Bishopsgate, Floor 18<br>London, EC2N 4AG</p>
+      </div>
+      <div class="office-card">
+        <div class="flag">????</div>
+        <h4>Tokyo</h4>
+        <span class="tag" style="color:var(--green);">APAC</span>
+        <p>Roppongi Hills Mori Tower<br>Minato-ku, Tokyo</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap section-wrap">
+    <div class="section-head">
+      <h2>Common questions</h2>
+    </div>
+    <div class="faq-box">
+      <details class="faq-item" open>
+        <summary>How quickly will someone respond?</summary>
+        <p>Enterprise customers on dedicated support channels receive replies in under 15 minutes. Team Pro is typically under two hours, and Starter requests are answered within 24 hours.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do you offer custom demos?</summary>
+        <p>Yes. We can walk through your workflow and provide a tailored migration plan with a solutions engineer.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can we discuss security and compliance?</summary>
+        <p>Absolutely. We support SOC2, GDPR, HIPAA-ready options, SSO, and custom security reviews for larger teams.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do you support international teams?</summary>
+        <p>Yes. We work with teams across North America, EMEA, and APAC, with regional support and data residency options.</p>
+      </details>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="cta-box">
+      <div class="inner">
+        <div>
+          <h3>Book a live walkthrough</h3>
+          <p>Meet with a Waypoint solutions engineer for a 45-minute product demo tailored to your workflow, migration needs, and roadmap.</p>
+          <ul class="check-list">
+            <li>Custom migration plan</li>
+            <li>Live Q&A with an engineer</li>
+            <li>Extended trial for qualifying teams</li>
+          </ul>
+        </div>
+        <div class="demo-card">
+          <div class="icon">??</div>
+          <p>Available in all time zones.</p>
+          <a href="mailto:sales@waypoint.io" class="btn btn-amber" style="width:100%;">Book a demo</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo"><a href="index.html" class="brand-lockup"><img src="stackly_.webp" alt="Brand logo" /></a></div>
+        <p>The calm, shared workspace for teams who want every project to move with confidence.</p>
+        <div class="footer-socials">
+          <a class="footer-social" href="https://twitter.com" target="_blank" aria-label="X">X</a>
+          <a class="footer-social" href="https://github.com" target="_blank" aria-label="GitHub">GH</a>
+          <a class="footer-social" href="https://discord.com" target="_blank" aria-label="Discord">D</a>
+          <a class="footer-social" href="https://linkedin.com" target="_blank" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Product</div>
+        <ul class="footer-list">
+          <li><a href="index.html">Flight Board</a></li>
+          <li><a href="workflow.html">Workflow</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Company</div>
+        <ul class="footer-list">
+          <li><a href="about.html">About</a></li>
+          <li><a href="about.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="about.html">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Visit us</div>
+        <ul class="footer-list">
+          <li><a href="https://maps.google.com/?q=MMR+Complex,+Chinna+Thirupathi,+near+Chinna+Muniyappan+Kovil,+Salem,+Tamil+Nadu+636008" target="_blank" rel="noreferrer">MMR Complex, Chinna Thirupathi<br>near Chinna Muniyappan Kovil<br>Salem, Tamil Nadu 636008</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Legal</div>
+        <ul class="footer-list">
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Cookies</a></li>
+          <li><a href="#">DPA</a></li>
+          <li><a href="#">GDPR</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026</span>
+      <span>All systems operational</span>
+    </div>
+  </footer>
+</body>
+</html>
